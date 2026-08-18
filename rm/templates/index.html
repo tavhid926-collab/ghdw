@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reflection</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+<div class="player-window">
+
+    <!-- TOP -->
+    <header class="top-bar">
+
+        <div class="brand">
+            • REFLECTION •
+        </div>
+
+        <div class="online">
+            ONLINE • SYNC ○
+        </div>
+
+    </header>
+
+
+    <!-- CONTENT -->
+    <div class="content">
+
+
+        <!-- LEFT -->
+        <aside class="left">
+
+
+            <!-- COVER -->
+            <div class="cover">
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='images/reflaction.jpg'
+                    ) }}"
+                    alt="Reflection"
+                >
+
+            </div>
+
+
+            <!-- SONG INFORMATION -->
+            <div class="song-info">
+
+                <h1>Reflection</h1>
+
+                <div class="artist">
+                    The Neighbourhood
+                </div>
+
+                <div class="album">
+                    Wiped Out!
+                </div>
+
+            </div>
+
+
+            <div class="playing">
+                • PLAYING
+            </div>
+
+
+            <!-- EQUALIZER -->
+            <div class="equalizer">
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+
+            <!-- AUDIO -->
+            <div class="audio-box">
+
+                <audio controls>
+
+                    <source
+                        src="{{ url_for(
+                            'static',
+                            filename='music/reflection.mp3'
+                        ) }}"
+                        type="audio/mpeg"
+                    >
+
+                </audio>
+
+            </div>
+
+
+            <!-- VOLUME -->
+            <div class="volume">
+
+                <span>VOL</span>
+
+                <div class="volume-line">
+
+                    <div class="volume-current"></div>
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- RIGHT -->
+        <section class="right">
+
+
+            <!-- LYRICS HEADER -->
+            <div class="lyrics-top">
+
+                <strong>♪ Lyrics</strong>
+
+                <span>ONLINE • SYNC</span>
+
+            </div>
+
+
+            <!-- LYRICS -->
+            <div class="lyrics">
+
+
+                <div class="active">
+                    Reflection
+                </div>
+
+
+                <p>
+                    The Neighbourhood
+                </p>
+
+                <p>
+                    Reflection
+                </p>
+
+                <p>
+                    Wiped Out!
+                </p>
+
+                <p>
+                    The Neighbourhood
+                </p>
+
+                <p>
+                    Reflection
+                </p>
+
+                <p>
+                    Listen to the music
+                </p>
+
+                <p>
+                    Let the moment stay
+                </p>
+
+                <p>
+                    Reflection
+                </p>
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- BOTTOM -->
+    <footer></footer>
+
+</div>
+
+</body>
+</html>

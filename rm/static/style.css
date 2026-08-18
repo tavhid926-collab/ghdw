@@ -1,0 +1,715 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+
+    color: #e8e8e8;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            #303030 0%,
+            #151515 45%,
+            #080808 100%
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   FILM / GRAIN EFFECT
+========================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.08;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+    mix-blend-mode: overlay;
+}
+
+
+/* =========================================
+   MAIN WINDOW
+========================================= */
+
+.player-window {
+
+    width: 1180px;
+
+    max-width: 100%;
+
+    background:
+        linear-gradient(
+            145deg,
+            #191919,
+            #0b0b0b
+        );
+
+    border: 1px solid #555;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.85),
+        inset 0 0 50px rgba(255, 255, 255, 0.015);
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.top-bar {
+
+    height: 72px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    border-bottom: 1px solid #555;
+
+    background:
+        linear-gradient(
+            180deg,
+            #222,
+            #141414
+        );
+}
+
+
+.brand {
+
+    color: #f1f1f1;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+}
+
+
+.online {
+
+    color: #8a8a8a;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.content {
+
+    display: grid;
+
+    grid-template-columns: 365px 1fr;
+
+    min-height: 650px;
+}
+
+
+/* =========================================
+   LEFT PANEL
+========================================= */
+
+.left {
+
+    padding: 24px;
+
+    border-right: 1px solid #4a4a4a;
+
+    background:
+        linear-gradient(
+            180deg,
+            #151515,
+            #0c0c0c
+        );
+}
+
+
+/* =========================================
+   COVER
+========================================= */
+
+.cover {
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 3px;
+
+    background: #111;
+
+    border: 1px solid #888;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+.cover img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    filter:
+        grayscale(100%)
+        contrast(1.12)
+        brightness(0.88);
+
+    transition: 0.4s ease;
+}
+
+.cover:hover img {
+
+    filter:
+        grayscale(100%)
+        contrast(1.2)
+        brightness(1);
+}
+
+
+/* =========================================
+   SONG INFORMATION
+========================================= */
+
+.song-info {
+
+    margin-top: 17px;
+}
+
+
+.song-info h1 {
+
+    margin: 0;
+
+    color: #f1f1f1;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+}
+
+
+.artist {
+
+    margin-top: 6px;
+
+    color: #c5c5c5;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+
+.album {
+
+    margin-top: 5px;
+
+    color: #777;
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+.playing {
+
+    margin-top: 13px;
+
+    color: #bcbcbc;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   EQUALIZER
+========================================= */
+
+.equalizer {
+
+    height: 70px;
+
+    margin-top: 17px;
+
+    padding: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;gap: 5px;
+
+    background: #111;
+
+    border: 1px solid #555;
+}
+
+
+.equalizer i {
+
+    display: block;
+
+    width: 7px;
+
+    background: #ddd;
+
+    box-shadow:
+        0 0 3px rgba(255,255,255,0.4);
+
+    animation:
+        bars 0.8s infinite alternate ease-in-out;
+}
+
+
+.equalizer i:nth-child(1) {
+    height: 15px;
+    animation-delay: .1s;
+}
+
+.equalizer i:nth-child(2) {
+    height: 27px;
+    animation-delay: .3s;
+}
+
+.equalizer i:nth-child(3) {
+    height: 20px;
+    animation-delay: .5s;
+}
+
+.equalizer i:nth-child(4) {
+    height: 38px;
+    animation-delay: .2s;
+}
+
+.equalizer i:nth-child(5) {
+    height: 25px;
+    animation-delay: .4s;
+}
+
+.equalizer i:nth-child(6) {
+    height: 42px;
+    animation-delay: .1s;
+}
+
+.equalizer i:nth-child(7) {
+    height: 22px;
+    animation-delay: .5s;
+}
+
+.equalizer i:nth-child(8) {
+    height: 35px;
+    animation-delay: .3s;
+}
+
+.equalizer i:nth-child(9) {
+    height: 27px;
+    animation-delay: .2s;
+}
+
+.equalizer i:nth-child(10) {
+    height: 43px;
+    animation-delay: .4s;
+}
+
+.equalizer i:nth-child(11) {
+    height: 19px;
+    animation-delay: .1s;
+}
+
+.equalizer i:nth-child(12) {
+    height: 34px;
+    animation-delay: .3s;
+}
+
+.equalizer i:nth-child(13) {
+    height: 25px;
+    animation-delay: .5s;
+}
+
+.equalizer i:nth-child(14) {
+    height: 40px;
+    animation-delay: .2s;
+}
+
+.equalizer i:nth-child(15) {
+    height: 22px;
+    animation-delay: .4s;
+}
+
+.equalizer i:nth-child(16) {
+    height: 32px;
+    animation-delay: .1s;
+}
+
+.equalizer i:nth-child(17) {
+    height: 26px;
+    animation-delay: .3s;
+}
+
+.equalizer i:nth-child(18) {
+    height: 38px;
+    animation-delay: .5s;
+}
+
+
+@keyframes bars {
+
+    from {
+        transform: scaleY(0.6);
+    }
+
+    to {
+        transform: scaleY(1);
+    }
+
+}
+
+
+/* =========================================
+   AUDIO PLAYER
+========================================= */
+
+.audio-box {
+
+    margin-top: 15px;
+
+    padding: 5px;
+
+    height: 45px;
+
+    background: #e8e8e8;
+
+    border: 1px solid #888;
+
+    border-radius: 2px;
+
+    overflow: hidden;
+}
+
+
+.audio-box audio {
+
+    width: 100%;
+
+    height: 34px;
+
+    display: block;
+}
+
+
+/* =========================================
+   VOLUME
+========================================= */
+
+.volume {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 14px;
+}
+
+
+.volume span {
+
+    color: #999;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+.volume-line {
+
+    flex: 1;
+
+    height: 3px;
+
+    background: #3b3b3b;
+}
+
+
+.volume-current {
+
+    width: 68%;
+
+    height: 100%;
+
+    background: #bdbdbd;
+}
+
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.right {
+
+    min-width: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #151515,
+            #0c0c0c
+        );
+}
+
+
+/* =========================================
+   LYRICS HEADER
+========================================= */
+
+.lyrics-top {
+
+    height: 65px;
+
+    padding: 0 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid #505050;
+
+    background: #171717;
+}
+
+
+.lyrics-top strong {
+
+    color: #e5e5e5;
+
+    font-size: 14px;
+}
+
+
+.lyrics-top span {
+
+    color: #777;
+
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   LYRICS
+========================================= */
+
+.lyrics {
+
+    height: 585px;
+
+    padding: 38px 28px;
+
+    overflow-y: auto;
+}
+
+
+.lyrics::-webkit-scrollbar {
+
+    width: 4px;
+}
+
+
+.lyrics::-webkit-scrollbar-track {
+
+    background: #111;
+}
+
+
+.lyrics::-webkit-scrollbar-thumb {
+
+    background: #555;
+}
+
+
+/* =========================================
+   ACTIVE LINE
+========================================= */
+
+.active {
+
+    margin-bottom: 28px;
+
+    padding: 14px 15px;
+
+    color: #fff;
+
+    border-left: 3px solid #fff;
+
+    background:
+        linear-gradient(
+            90deg,
+            #383838,
+            rgba(60,60,60,0.35),
+            transparent
+        );
+
+    box-shadow:
+        inset 0 0 20px rgba(255,255,255,0.025);font-size: 17px;
+
+    font-weight: bold;
+}
+
+
+/* =========================================
+   LYRICS TEXT
+========================================= */
+
+.lyrics p {
+
+    margin: 0 0 29px;
+
+    color: #bdbdbd;
+
+    font-size: 17px;
+
+    line-height: 1.45;
+
+    font-weight: bold;
+
+    transition: 0.25s ease;
+}
+
+
+.lyrics p:hover {
+
+    color: #fff;
+
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+
+    height: 27px;
+
+    border-top: 1px solid #4d4d4d;
+
+    background: #111;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 800px) {
+
+    body {
+
+        padding: 10px;
+
+    }
+
+    .content {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .left {
+
+        border-right: none;
+
+        border-bottom: 1px solid #4a4a4a;
+
+    }
+
+    .cover {
+
+        max-width: 330px;
+
+        margin: auto;
+
+    }
+
+    .lyrics {
+
+        height: 500px;
+
+    }
+
+    .brand {
+
+        font-size: 13px;
+
+        letter-spacing: 3px;
+
+    }
+
+    .online {
+
+        font-size: 7px;
+
+    }
+
+}
